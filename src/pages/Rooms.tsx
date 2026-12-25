@@ -10,12 +10,13 @@ const options = [
   { value: "any", label: "Any number" },
   { value: "2", label: "2 guests" },
   { value: "3", label: "3 guests" },
-  { value: "4", label: "4 or 5 guests" },
+  { value: "4", label: "4 guests" },
+  { value: "5", label: "5 guests" },
   { value: "6", label: "6 or more" },
 ] as const;
 type Guests = (typeof options)[number]["value"];
 
-const fits = (guests: Guests, sleeps: number) => guests === "any" || (guests === "4" ? sleeps >= 5 : sleeps >= Number(guests));
+const fits = (guests: Guests, sleeps: number) => guests === "any" || sleeps >= Number(guests);
 
 export function Rooms() {
   const [guests, setGuests] = useState<Guests>("any");
@@ -23,7 +24,7 @@ export function Rooms() {
   return (
     <>
       <section className="wrap flex flex-col gap-10 pt-28 pb-18 lg:gap-14 lg:pt-41 lg:pb-30">
-        <SectionHead as="h1" eyebrow="Rooms and suites" title="Three ways to sleep below the Sella." aside={<Aside>Twenty-four rooms and four family suites, all in larch or pine, all with breakfast and the sauna.</Aside>} />
+        <SectionHead as="h1" eyebrow="Rooms and suites" title="Eight ways to sleep below the Sella." aside={<Aside>Twenty-four rooms and four family suites, all in larch or pine, all with breakfast and the sauna.</Aside>} />
         <div className="flex flex-col gap-3">
           <p className="t-small font-medium">How many of you?</p>
           <FilterTabs label="Filter rooms by number of guests" options={[...options]} value={guests} onChange={setGuests} />
@@ -36,12 +37,12 @@ export function Rooms() {
           <ul key={guests} className={`flex flex-col gap-4 lg:gap-6 ${guests === "any" ? "" : "step-in"}`}>
             {shown.map((r, i) => (
               <li key={r.id} data-reveal>
-                <article className="group relative grid overflow-hidden rounded-[28px] bg-white p-3 md:grid-cols-2 lg:grid-cols-[7fr_5fr]">
-                  <div data-zoom="1.08" className={`relative aspect-[4/3] overflow-hidden rounded-[20px] md:aspect-auto md:min-h-[440px] ${i % 2 ? "md:order-last" : ""}`}>
-                    <Photo name={r.photos[0].name} alt={r.photos[0].alt} sizes="(min-width: 1366px) 756px, (min-width: 768px) 55vw, 100vw" />
+                <article className="group relative grid overflow-hidden rounded-[28px] bg-white p-3 lg:grid-cols-[7fr_5fr]">
+                  <div data-zoom="1.08" className={`relative aspect-[4/3] overflow-hidden rounded-[20px] lg:aspect-auto lg:min-h-[440px] ${i % 2 ? "lg:order-last" : ""}`}>
+                    <Photo name={r.photos[0].name} alt={r.photos[0].alt} sizes="(min-width: 1366px) 756px, (min-width: 1024px) 55vw, 100vw" className={r.photos[0].focus} />
                     {r.badge && <Chip className="absolute top-3 left-3">{r.badge}</Chip>}
                   </div>
-                  <div className="flex flex-col gap-6 px-3 pt-6 pb-4 md:justify-between md:p-6 lg:p-9">
+                  <div className="flex flex-col gap-6 px-3 pt-6 pb-4 md:p-6 lg:justify-between lg:p-9">
                     <div className="flex flex-col gap-4">
                       <p className="t-small text-stone">{r.count}</p>
                       <h2 className="font-display text-[2rem] leading-[1.12] font-medium tracking-[-0.03em] lg:text-[2.5rem]">
@@ -85,7 +86,7 @@ export function Rooms() {
 
       <section aria-labelledby="every-room" className="bg-white">
         <div className="wrap section-y grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
-          <div className="relative min-h-[320px] overflow-hidden rounded-[24px]" data-parallax-img="0.92">
+          <div className="relative min-h-[320px] overflow-hidden md:max-lg:min-h-[560px] rounded-[24px]" data-parallax-img="0.92">
             <Photo name="bathroom" alt="Folded towels on a wooden bench in a pale stone shower" sizes="(min-width: 1024px) 560px, 100vw" />
           </div>
           <div className="flex flex-col gap-8 lg:py-10">

@@ -35,11 +35,21 @@ const roomText: Record<string, string> = {
   "larch-suite": "Larch Suite for two in Selva di Val Gardena: 42 m², a king bed facing the Sassolungo, a stone shower and breakfast included. From 390 euro a night.",
   "family-suite": "Family Suite for five in Selva di Val Gardena: 64 m² with a separate bunk room, a bath and the kids club downstairs. From 520 euro a night.",
   "stube-double": "Stube Double in Selva di Val Gardena: 28 m² of carved pine, a queen bed and a balcony over the village roofs. From 290 euro a night with breakfast.",
+  "gable-loft": "Gable Loft for four in Selva di Val Gardena: 52 m² under a pitched pine ceiling, two double beds and an arched window. From 460 euro a night.",
+  "swallows-nest": "Swallow's Nest for two in Selva di Val Gardena: a snug 22 m² under the roof with pine walls and a patchwork quilt. From 250 euro a night with breakfast.",
+  "forest-nook": "Forest Nook for two in Selva di Val Gardena: a bed built into the window with snowy trees behind the glass and its own door. From 330 euro a night.",
+  "alcove-twin": "Alcove Twin in Selva di Val Gardena: two single beds end to end in a larch alcove, each with its own lamp. 24 m², from 270 euro a night with breakfast.",
+  "pine-single": "Pine Single for solo skiers in Selva di Val Gardena: 16 m² of pine, a corner bed and a window with morning sun. From 190 euro a night with breakfast.",
 };
 const guideText: Record<string, string> = {
   "matthias-demetz": "Ski the Sella Ronda with Matthias Demetz, head of our ski school for families and first loops. See how a day with him runs and what a private day costs.",
   "giulia-senoner": "Freeride in the Dolomites with Giulia Senoner, IFMGA guide. Groups of four at most, avalanche kit included, and a plan that follows the morning bulletin.",
   "elena-runggaldier": "Kids and first timers learn to ski with Elena Runggaldier in Val Gardena. Small morning groups from age four, hot chocolate break and plenty of patience.",
+  "rosa-insam": "Back on skis after a break: slow, friendly mornings with Rosa Insam in Val Gardena. Groups of three at most, wide blue runs and 49 winters of experience.",
+  "elias-mussner": "Carving and technique with Elias Mussner in Val Gardena: a full day for up to four with video, drills on quiet red runs and one correction at a time.",
+  "nadia-comploj": "Learn to snowboard in Val Gardena with Nadia Comploj. Private mornings for up to three, from age eight, plus soft snow near the lifts for riders.",
+  "ivo-ploner": "First ski tour in the Dolomites with mountain guide Ivo Ploner: skins included, four people at most, an early start and soup after the run down.",
+  "daniel-stuffer": "Ski as a family in Val Gardena with Daniel Stuffer. Mornings for up to six people with mixed levels, on slopes that split and meet again at the lift.",
 };
 const packageText: Record<string, string> = {
   "sella-classic": "Sella Classic: a Larch Suite with half board and a Dolomiti Superski pass for two adults, for seven or three nights. See the days and what is included.",
@@ -50,10 +60,10 @@ const packageText: Record<string, string> = {
 /** One entry per real URL, detail pages included. The build pre-renders each one and lists it in the sitemap. */
 const topics: PageMeta[] = [
   { path: "/", title: "Ski lodge in Selva di Val Gardena", description: "Family ski lodge in Selva di Val Gardena, 180 metres from the gondola. Larch rooms, private guides, sauna and stube, and the Sella Ronda from the door." },
-  { path: "/rooms", title: "Rooms and suites in Selva Gardena", description: "Compare Larch Suites, Family Suites with bunk rooms and Stube Doubles with balcony. Filter by number of guests and see sizes, views and nightly prices.", jsonLd: [list("Rooms at Alta Ladina", rooms.map((r) => r.name))] },
+  { path: "/rooms", title: "Rooms and suites in Selva Gardena", description: "Compare eight room types, from the Pine Single to the Family Suite with bunk room. Filter by number of guests and see sizes, views and nightly prices.", jsonLd: [list("Rooms at Alta Ladina", rooms.map((r) => r.name))] },
   ...rooms.map((r) => ({ path: `/rooms/${r.id}`, title: `${r.name} in Val Gardena, sleeps ${r.sleeps}`, description: roomText[r.id] })),
   { path: "/sella-ronda", title: "Sella Ronda guide: map, passes, timing", description: "Ski the Sella Ronda in either direction: a simple loop map, the four passes with their altitudes, honest timing and a planner for your day from Selva." },
-  { path: "/ski-school", title: "Ski school and guides, Val Gardena", description: "Private guides and small ski classes in Selva di Val Gardena. Find a guide for kids, freeride or the Sella Ronda, with prices and how a morning works." },
+  { path: "/ski-school", title: "Ski school and guides, Val Gardena", description: "Private guides and small ski classes in Selva di Val Gardena. Choose from eight guides for kids, freeride or the Sella Ronda, with prices and how a morning works." },
   ...guides.map((g) => ({ path: `/ski-school/${g.id}`, title: `${g.name}, ski guide Val Gardena`, description: guideText[g.id] })),
   { path: "/packages", title: "Ski packages with Superski pass", description: "Three ski packages in the Dolomites with the Superski pass included: Sella Classic, Family Week and Guided Powder. Compare prices for 7 and 3 nights.", jsonLd: [list("Ski packages at Alta Ladina", packages.map((p) => p.name))] },
   ...packages.map((p) => ({ path: `/packages/${p.id}`, title: `${p.name}, Dolomites ski package`, description: packageText[p.id] })),

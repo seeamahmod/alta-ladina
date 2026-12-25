@@ -12,3 +12,5 @@ export const dayLabel = (iso: string) => {
 };
 export const stayLabel = (iso: string, nights: number) => `${dayLabel(iso)} to ${dayLabel(addDays(iso, nights))}`;
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const numbers = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+export const numberWord = (n: number) => numbers[n] ?? String(n);

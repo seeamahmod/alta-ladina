@@ -8,10 +8,10 @@ import { CheckIcon } from "../icons";
 import { Photo } from "../Photo";
 import type { StepProps } from "./types";
 
-type OptionProps = { name: string; text: ReactNode; photo: PhotoName; price?: string; problem?: string; selected: boolean; onSelect: () => void };
+type OptionProps = { name: string; text: ReactNode; photo: PhotoName; focus?: string; price?: string; problem?: string; selected: boolean; onSelect: () => void };
 
 /** One choice in a list: photo, name, price, and the reason when it is not available */
-export const Option = ({ name, text, photo, price, problem, selected, onSelect }: OptionProps) => (
+export const Option = ({ name, text, photo, focus = "object-[50%_30%]", price, problem, selected, onSelect }: OptionProps) => (
   <button
     type="button"
     aria-pressed={selected}
@@ -19,8 +19,8 @@ export const Option = ({ name, text, photo, price, problem, selected, onSelect }
     onClick={onSelect}
     className={`flex w-full items-center gap-4 rounded-[22px] p-2.5 pr-4 text-left transition-colors duration-300 disabled:cursor-not-allowed sm:pr-5 ${selected ? "bg-ink text-white" : problem ? "ring-1 ring-line ring-inset" : "bg-snow hover:bg-sand"}`}
   >
-    <span className={`relative size-20 shrink-0 overflow-hidden rounded-[16px] sm:h-24 sm:w-32 ${problem ? "opacity-50 grayscale" : ""}`}>
-      <Photo name={photo} alt="" sizes="128px" className="object-[50%_30%]" />
+    <span className={`relative size-20 shrink-0 overflow-hidden rounded-[16px] sm:size-28 ${problem ? "opacity-50 grayscale" : ""}`}>
+      <Photo name={photo} alt="" sizes="112px" className={focus} />
     </span>
     <span className={`flex min-w-0 grow flex-col gap-0.5 ${problem ? "text-stone" : ""}`}>
       <span className="t-label">{name}</span>
@@ -45,6 +45,7 @@ export const RoomStep = ({ booking, update }: StepProps) => (
               name={r.name}
               text={`Sleeps ${r.sleeps}, ${r.size} m², ${r.feature.toLowerCase().replace("sassolungo", "Sassolungo")}`}
               photo={r.photos[0].name}
+              focus={r.photos[0].focus}
               price={euro(roomPrice(r.id, booking.nights, booking.date))}
               problem={roomProblem(r.id, booking)}
               selected={!booking.pack && booking.room === r.id}
@@ -64,6 +65,7 @@ export const RoomStep = ({ booking, update }: StepProps) => (
               name={p.name}
               text={p.includes[booking.nights].join(", ")}
               photo={p.photo}
+              focus={p.focus}
               price={euro(packagePrice(p.id, booking.nights, booking.date))}
               problem={packageProblem(p.id, booking)}
               selected={booking.pack === p.id}

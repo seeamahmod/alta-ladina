@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { arrivals, isPast, isValidArrival, maxGuideUnits, monthOf, months, packagePrice, rateLabel, roomPrice, type Booking } from "../../lib/booking";
+import { arrivals, isPast, isValidArrival, lowestPrice, maxGuideUnits, monthOf, months, packagePrice, rateLabel, roomPrice, type Booking } from "../../lib/booking";
 import { dayLabel, euro } from "../../lib/format";
 import { Counter } from "../Field";
 import { nightOptions } from "../PackagePicker";
 import { FilterTabs, Switch } from "../ui";
 import type { StepProps } from "./types";
 
-const priceOn = (b: Booking, date: string) => (b.pack ? packagePrice(b.pack, b.nights, date) : roomPrice(b.room || "stube-double", b.nights, date));
+const priceOn = (b: Booking, date: string) => (b.pack ? packagePrice(b.pack, b.nights, date) : b.room ? roomPrice(b.room, b.nights, date) : lowestPrice(b, date));
 
 export function WeekStep({ booking, update, today }: StepProps & { today: string }) {
   const [picked, setPicked] = useState("");

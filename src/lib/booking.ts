@@ -1,7 +1,7 @@
 import { guideById, type GuideId } from "../data/guides";
 import { packageById, type Nights, type PackageId } from "../data/packages";
 import { roomById, rooms, type RoomId } from "../data/rooms";
-import { addDays } from "./format";
+import { addDays, numberWord } from "./format";
 
 export type Rate = "quiet" | "regular" | "busy" | "peak";
 const factor: Record<Rate, number> = { quiet: 1, regular: 1.1, busy: 1.25, peak: 1.4 };
@@ -12,14 +12,14 @@ const weeks: { sat: string; rate: Rate; full?: RoomId[] }[] = [
   { sat: "2026-12-05", rate: "quiet" },
   { sat: "2026-12-12", rate: "regular" },
   { sat: "2026-12-19", rate: "busy" },
-  { sat: "2026-12-26", rate: "peak", full: ["larch-suite", "family-suite"] },
-  { sat: "2027-01-02", rate: "busy", full: ["family-suite"] },
+  { sat: "2026-12-26", rate: "peak", full: ["larch-suite", "family-suite", "forest-nook", "gable-loft"] },
+  { sat: "2027-01-02", rate: "busy", full: ["family-suite", "swallows-nest"] },
   { sat: "2027-01-09", rate: "quiet" },
   { sat: "2027-01-16", rate: "quiet" },
-  { sat: "2027-01-23", rate: "regular" },
-  { sat: "2027-01-30", rate: "regular", full: ["stube-double"] },
-  { sat: "2027-02-06", rate: "busy", full: ["family-suite"] },
-  { sat: "2027-02-13", rate: "busy" },
+  { sat: "2027-01-23", rate: "regular", full: ["pine-single"] },
+  { sat: "2027-01-30", rate: "regular", full: ["stube-double", "alcove-twin"] },
+  { sat: "2027-02-06", rate: "busy", full: ["family-suite", "gable-loft"] },
+  { sat: "2027-02-13", rate: "busy", full: ["forest-nook"] },
   { sat: "2027-02-20", rate: "busy", full: ["larch-suite"] },
   { sat: "2027-02-27", rate: "regular" },
   { sat: "2027-03-06", rate: "regular" },
@@ -63,6 +63,12 @@ const rateFor = (date: string) => factor[weekOf(date)?.rate ?? "quiet"];
 export const roomPrice = (room: RoomId, nights: Nights, date: string) => toTen(roomById(room)!.price * nights * rateFor(date));
 export const packagePrice = (pack: PackageId, nights: Nights, date: string) => toTen(packageById(pack)!.price[nights] * rateFor(date));
 
+/** Lowest room price for a party on a date, shown before a room is chosen */
+export function lowestPrice(b: Pick<Booking, "nights" | "adults" | "children">, date: string) {
+  const fitting = rooms.filter((r) => !roomProblem(r.id, { ...b, date }));
+  return Math.min(...(fitting.length ? fitting : rooms).map((r) => roomPrice(r.id, b.nights, date)));
+}
+
 export const maxGuideUnits = (nights: Nights) => (nights === 7 ? 5 : 2);
 
 export function quote(b: Booking) {
@@ -71,7 +77,7 @@ export function quote(b: Booking) {
   else if (b.room) lines.push({ label: `${roomById(b.room)!.name}, ${b.nights} nights`, amount: roomPrice(b.room, b.nights, b.date) });
   const guide = guideById(b.guide);
   if (guide) {
-    const heads = guide.offer.unit === "morning" ? Math.max(1, b.children) : 1;
+    const heads = guide.offer.perChild ? Math.max(1, b.children) : 1;
     lines.push({
       label: `${guide.offer.title}, ${b.guideUnits} ${guide.offer.unit}${b.guideUnits > 1 ? "s" : ""}${heads > 1 ? ` x ${heads}` : ""}`,
       amount: guide.offer.price * b.guideUnits * heads,
@@ -96,9 +102,12 @@ export function packageProblem(pack: PackageId, b: Pick<Booking, "date" | "adult
   return roomProblem(p.room, b);
 }
 
+export const tooManyFor = (guide: GuideId, b: Pick<Booking, "adults" | "children">) => b.adults + b.children > (guideById(guide)!.maxPeople ?? Infinity);
+
 export const guideProblem = (guide: GuideId, b: Booking) => {
-  if (guide === "elena-runggaldier" && b.children === 0) return "Add a child in step one";
-  if (guide === "giulia-senoner" && b.adults + b.children > 4) return "Four people at most";
+  const { needsChild, maxPeople } = guideById(guide)!;
+  if (needsChild && b.children === 0) return "Add a child in step one";
+  if (maxPeople && tooManyFor(guide, b)) return `${numberWord(maxPeople)} people at most`;
   return "";
 };
 

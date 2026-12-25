@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 import { guideById } from "../../data/guides";
 import { packageById } from "../../data/packages";
 import { roomById } from "../../data/rooms";
-import { emptyBooking, guideProblem, localToday, packageProblem, quote, roomProblem, type Booking } from "../../lib/booking";
-import { euro, stayLabel } from "../../lib/format";
+import { emptyBooking, localToday, packageProblem, quote, roomProblem, tooManyFor, type Booking } from "../../lib/booking";
+import { euro, numberWord, stayLabel } from "../../lib/format";
 import { useLenis } from "../../lib/motion";
 import { DemoResult } from "../Field";
 import { CheckIcon } from "../icons";
@@ -32,8 +32,9 @@ function tidy(b: Booking): { booking: Booking; note: string } {
     next = { ...next, room: "", pack: "" };
     note = `${name} does not fit any more (${problem.toLowerCase()}). Please choose again in step two.`;
   }
-  if (next.guide && next.guide !== packageById(next.pack)?.guide && guideProblem(next.guide, next) && next.guide !== "elena-runggaldier") {
-    note = note || `${guideById(next.guide)!.first} guides four people at most, so we removed the guide.`;
+  if (next.guide && next.guide !== packageById(next.pack)?.guide && tooManyFor(next.guide, next)) {
+    const { first, maxPeople } = guideById(next.guide)!;
+    note = note || `${first} guides ${numberWord(maxPeople!).toLowerCase()} people at most, so we removed the guide.`;
     next = { ...next, guide: "" };
   }
   if (next.pack && packageById(next.pack)!.guide === next.guide) next = { ...next, guide: "" };
@@ -65,7 +66,8 @@ export function BookingFlow() {
       pack: pack?.id ?? "",
       room: pack?.room ?? room?.id ?? "",
       guide: guide?.id ?? "",
-      children: pack?.id === "family-week" || room?.id === "family-suite" ? 2 : guide?.id === "elena-runggaldier" ? 1 : 0,
+      adults: room && !pack ? Math.min(emptyBooking.adults, room.sleeps) : emptyBooking.adults,
+      children: pack?.id === "family-week" || (room && room.sleeps >= 4) ? 2 : guide?.needsChild ? 1 : 0,
     });
   }, [search]);
 

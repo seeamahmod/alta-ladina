@@ -27,7 +27,7 @@ export function Hero() {
     <section data-section="01" aria-labelledby="hero" className="pt-18 pb-2 md:pb-4 lg:pt-25">
       <div ref={card} className="inset-card flex min-h-[calc(100svh-88px)] flex-col justify-between gap-24 px-5 py-6 text-white md:px-8 lg:min-h-[max(640px,min(max(812px,42vw),calc(100svh-116px)))] lg:px-6 lg:py-8 desk:px-0">
         <div data-hero-photo className="absolute inset-0">
-          <Photo name="hero" priority alt="Dark larch lodge with lit windows in deep snow, the Sassolungo and Selva church behind it" sizes="100vw" className="object-[78%_50%] lg:object-[50%_25%]" />
+          <Photo name="hero" priority alt="Dark larch lodge with lit windows in deep snow, the Sassolungo and Selva church behind it" sizes="100vw" className="object-[78%_50%] md:max-lg:object-[92%_50%] lg:object-[50%_25%]" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_21_26/.25),rgb(23_21_26/.1)_25%,rgb(23_21_26/.62)_60%)] lg:bg-[linear-gradient(180deg,rgb(23_21_26/.2),rgb(23_21_26/0)_45%,rgb(23_21_26/.6))]" />
 

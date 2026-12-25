@@ -28,7 +28,7 @@ export const Packages = () => (
               {packages.map((p) => (
                 <th key={p.id} scope="col" className="px-3 pb-6 align-bottom font-normal">
                   <Link to={`/packages/${p.id}`} className="group flex flex-col gap-4">
-                    <span className="relative block aspect-[4/2.6] overflow-hidden rounded-[20px]">
+                    <span className="relative block aspect-[4/5] overflow-hidden rounded-[20px]">
                       <Photo name={p.photo} alt="" sizes="(min-width: 1366px) 370px, 30vw" className={`transition-transform duration-1000 ease-out-soft group-hover:scale-105 ${p.focus}`} />
                     </span>
                     <span className="t-item link-line self-start">{p.name}</span>
@@ -56,7 +56,7 @@ export const Packages = () => (
       <ul className="flex flex-col gap-4 md:hidden">
         {packages.map((p, i) => (
           <li key={p.id} className="flex flex-col gap-5 rounded-[28px] bg-white p-3 pb-5">
-            <span className="relative block aspect-[4/2.4] overflow-hidden rounded-[20px]">
+            <span className="relative block aspect-[4/5] overflow-hidden rounded-[20px]">
               <Photo name={p.photo} alt="" sizes="100vw" className={p.focus} />
             </span>
             <h3 className="t-title px-3">

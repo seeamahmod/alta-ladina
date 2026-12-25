@@ -18,20 +18,18 @@ export function PackagePage() {
   const guide = guideById(pack.guide);
   return (
     <>
-      <section className="wrap grid items-end gap-8 pt-24 lg:grid-cols-[1fr_424px] lg:gap-20 lg:pt-33">
-        <div className="flex flex-col gap-5">
+      <section className="wrap grid items-end gap-8 pt-24 md:grid-cols-2 lg:gap-20 lg:pt-33">
+        <div className="flex flex-col gap-5 md:self-stretch">
           <BackLink to="/packages">All packages</BackLink>
-          <h1 data-split className="t-hero">
+          <h1 data-split className="t-hero md:mt-auto">
             {pack.name}
           </h1>
+          <p className="t-item max-w-[424px] leading-[1.3] lg:pb-3">{pack.line}</p>
         </div>
-        <p className="t-item max-w-[424px] leading-[1.3] lg:pb-3">{pack.line}</p>
+        <div className={`relative overflow-hidden rounded-[24px] lg:rounded-[32px] ${pack.frame}`}>
+          <Photo priority name={pack.photo} alt={pack.alt} sizes="(min-width: 1366px) 620px, (min-width: 768px) 50vw, 100vw" className={pack.focus} />
+        </div>
       </section>
-      <div className="pt-8 lg:pt-12">
-        <div className="inset-card h-[56vw] max-h-[640px] min-h-[300px]">
-          <Photo priority name={pack.photo} alt={pack.alt} sizes="100vw" className={pack.focus} />
-        </div>
-      </div>
 
       <section aria-labelledby="days" className="wrap section-y grid items-start gap-12 lg:grid-cols-[1fr_360px] lg:gap-12 desk:grid-cols-[1fr_424px] desk:gap-20">
         <div className="flex flex-col gap-12 lg:gap-16">
@@ -95,10 +93,10 @@ export function PackagePage() {
             Pick your dates
           </Button>
           <div className="flex flex-col border-t border-white/12">
-            {[{ label: "You sleep in", name: room.name, to: `/rooms/${room.id}`, photo: room.photos[0].name }, ...(guide ? [{ label: "You ski with", name: guide.name, to: `/ski-school/${guide.id}`, photo: guide.photo }] : [])].map((l) => (
+            {[{ label: "You sleep in", name: room.name, to: `/rooms/${room.id}`, photo: room.photos[0].name, focus: room.photos[0].focus }, ...(guide ? [{ label: "You ski with", name: guide.name, to: `/ski-school/${guide.id}`, photo: guide.photo, focus: guide.focus }] : [])].map((l) => (
               <Link key={l.to} to={l.to} className="group flex items-center gap-4 border-b border-white/12 py-4 last:border-0 last:pb-0">
                 <span className="relative size-14 shrink-0 overflow-hidden rounded-[14px]">
-                  <Photo name={l.photo} alt="" sizes="56px" />
+                  <Photo name={l.photo} alt="" sizes="56px" className={l.focus} />
                 </span>
                 <span className="flex flex-col leading-[1.4]">
                   <span className="t-small text-white/70">{l.label}</span>

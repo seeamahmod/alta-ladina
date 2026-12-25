@@ -21,7 +21,7 @@ Website for Alta Ladina, a family ski lodge in Selva di Val Gardena in the Dolom
 - Forms check what you type and then answer on the page. Nothing is sent or stored.
 - Booking prices, rates and full weeks live in `src/lib/booking.ts`. The season runs from 5 December 2026 to 3 April 2027.
 - The day planner is a rough estimate (`src/data/loop.ts`), built around the official advice to cross the last pass by 15:30.
-- Photos come from the Figma design and from [Lummi](https://www.lummi.ai).
+- Photos come from the Figma design, from [Lummi](https://www.lummi.ai) and, for four rooms, from [Unsplash](https://unsplash.com).
 
 ## Scripts
 

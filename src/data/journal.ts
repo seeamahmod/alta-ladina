@@ -15,6 +15,8 @@ export type Article = {
   alt: string;
   /** Part of the photo to keep in the wide crop */
   focus: string;
+  /** Shape of the frame on wide pages. Tall photos need a tall frame, or a head goes missing. */
+  frame: "aspect-[5/4]" | "aspect-[4/5]";
   body: Block[];
   link: { label: string; to: string };
 };
@@ -32,6 +34,7 @@ export const articles: Article[] = [
     photo: "pair",
     alt: "Two skiers in red and blue jackets carving side by side past pine trees",
     focus: "object-[50%_62%]",
+    frame: "aspect-[5/4]",
     body: [
       { p: "The Sella Ronda is a circle of lifts and pistes around the Sella massif. It crosses four passes and touches four valleys, and one Dolomiti Superski pass covers all of it. You can ski it in either direction on the same day, and both are signed the whole way." },
       { h: "The short answer" },
@@ -61,6 +64,7 @@ export const articles: Article[] = [
     photo: "alpenglow",
     alt: "Two skiers sitting in the snow while the rock walls glow deep red",
     focus: "object-[50%_40%]",
+    frame: "aspect-[5/4]",
     body: [
       { p: "On clear evenings the pale rock above the valley turns yellow, then orange, then a deep rose, and then it is over. In Ladin we call it enrosadira. The word means something like turning pink." },
       { h: "What the light does" },
@@ -85,7 +89,8 @@ export const articles: Article[] = [
     author: "Elena Runggaldier",
     photo: "kids-lesson",
     alt: "Small child with a white helmet and orange jacket on skis next to a teacher",
-    focus: "object-[50%_8%]",
+    focus: "object-top",
+    frame: "aspect-[4/5]",
     body: [
       { p: "I have taught a lot of four and five year olds. Nearly all of them cry once, usually on day two, and nearly all of them refuse to go home on day six. Here is what helps in between." },
       { h: "Before you leave" },
@@ -115,6 +120,7 @@ export const articles: Article[] = [
     photo: "breakfast",
     alt: "Rye bread and orange juice on a sunny wooden table",
     focus: "object-[50%_64%]",
+    frame: "aspect-[5/4]",
     body: [
       { p: "Val Gardena is one of five valleys around the Sella where people speak Ladin, a Romance language with roots in the Latin that came over the mountains with the Romans. About 30,000 people use it today. In our valley the variety is called gherdëina." },
       { p: "Street signs come in three languages. So do most arguments at our table. Italian and German are everyday languages as well, and nobody will expect Ladin from you. That is exactly why it works so well when you try." },
@@ -139,7 +145,8 @@ export const articles: Article[] = [
     author: "The Demetz family",
     photo: "carver",
     alt: "Grey-haired woodcarver working at a bench covered in shavings",
-    focus: "object-[50%_18%]",
+    focus: "object-[50%_30%]",
+    frame: "aspect-[5/4]",
     body: [
       { p: "Farms up here sleep under snow for months. People used the time to carve spoons, bowls and tools, and at some point in the 17th century some of them became very good at it." },
       { h: "Saints first" },

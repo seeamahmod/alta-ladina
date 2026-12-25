@@ -115,7 +115,7 @@ export function SellaRonda() {
 
       <section aria-labelledby="tips" className="wrap section-y grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div data-parallax-img="0.92" className="relative min-h-[360px] overflow-hidden rounded-[24px] lg:rounded-[32px]">
-          <Photo name="pair" alt="Two skiers in red and blue jackets carving down a sunny piste" sizes="(min-width: 1024px) 700px, 130vw" />
+          <Photo name="pair" alt="Two skiers in red and blue jackets carving down a sunny piste" sizes="(min-width: 1024px) 700px, 130vw" className="object-[62%_50%]" />
         </div>
         <div className="flex flex-col gap-8 lg:py-8">
           <h2 id="tips" data-split className="t-h2">

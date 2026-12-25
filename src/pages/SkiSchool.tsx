@@ -13,18 +13,19 @@ const rules = [
 
 export const SkiSchool = () => (
   <>
-    <section className="pt-18 lg:pt-25">
-      <div className="inset-card flex min-h-[560px] flex-col justify-end px-5 py-8 text-white md:px-8 lg:min-h-[min(680px,calc(100svh-116px))] lg:py-14 desk:px-0">
-        <Photo priority name="kids-lesson" alt="Small child in an orange jacket and white helmet learning to ski" sizes="100vw" className="object-[34%_8%] md:object-[40%_8%]" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_21_26/0.05),rgb(23_21_26/0.12)_30%,rgb(23_21_26/0.72)_75%)]" />
-        <div className="relative mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="flex max-w-[800px] flex-col gap-5">
+    <section className="px-2 pt-18 md:px-4 lg:pt-25">
+      <div className="rounded-[24px] bg-white md:rounded-[32px]">
+        <div className="mx-auto grid max-w-[1320px] items-end gap-8 p-3 md:grid-cols-2 md:gap-10 md:p-5 lg:gap-20 desk:px-0 desk:py-8">
+          <div className="flex flex-col gap-5 px-2 pt-7 md:pb-5 lg:pb-10">
             <Eyebrow>Ski school</Eyebrow>
             <h1 data-split className="t-cta">
               Small groups, warm hands, real progress.
             </h1>
+            <p className="max-w-[400px] pt-1 text-stone">Eight guides who live here. You ski with the same person all week, and they learn your name on day one.</p>
           </div>
-          <p className="max-w-[340px] text-white/85">Three guides who live here. You ski with the same person all week, and they learn your name on day one.</p>
+          <div className="relative aspect-[4/5] w-full max-w-[560px] justify-self-end overflow-hidden rounded-[20px] md:rounded-[24px]">
+            <Photo priority name="kids-lesson" alt="Instructor in a green jacket bending down to a small child in an orange jacket on skis" sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" />
+          </div>
         </div>
       </div>
     </section>
@@ -33,7 +34,7 @@ export const SkiSchool = () => (
       <h2 id="directory" data-split className="t-h2">
         Who would you like to ski with?
       </h2>
-      <GuideDirectory />
+      <GuideDirectory grid />
       <Note>The guides, their free days and their prices are sample content for this concept.</Note>
     </section>
 
@@ -50,7 +51,7 @@ export const SkiSchool = () => (
           {guides.map((g) => (
             <li key={g.id} className="group relative flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line py-6 last:border-b">
               <span className="relative size-16 shrink-0 overflow-hidden rounded-full">
-                <Photo name={g.photo} alt="" sizes="64px" className="object-top" />
+                <Photo name={g.photo} alt="" sizes="64px" className={g.focus} />
               </span>
               <div className="min-w-0 grow basis-40">
                 <h3 className="t-label">

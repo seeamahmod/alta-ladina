@@ -1,9 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { Photo } from "../components/Photo";
 import { RoomSpecs } from "../components/RoomCard";
-import { BackLink, Button, Eyebrow, Note } from "../components/ui";
+import { BackLink, Button, Eyebrow, Note, TextLink } from "../components/ui";
 import { packages } from "../data/packages";
-import { everyRoom, roomById, rooms } from "../data/rooms";
+import { everyRoom, roomById, roomsAfter } from "../data/rooms";
 import { roomPrice } from "../lib/booking";
 import { euro } from "../lib/format";
 import { CheckIcon } from "../components/icons";
@@ -20,7 +20,7 @@ export function RoomPage() {
   const room = roomById(useParams().id);
   if (!room) return <NotFound />;
   const pack = packages.find((p) => p.room === room.id);
-  const others = rooms.filter((r) => r.id !== room.id);
+  const others = roomsAfter(room, 4);
   const [main, ...rest] = room.photos;
   return (
     <>
@@ -34,7 +34,7 @@ export function RoomPage() {
         </div>
         <div className="grid gap-3 md:grid-cols-[2fr_1fr] lg:gap-6">
           <div className="relative aspect-[4/3.6] overflow-hidden rounded-[24px] md:aspect-[864/680] lg:rounded-[32px]">
-            <Photo priority name={main.name} alt={main.alt} sizes="(min-width: 1366px) 864px, (min-width: 768px) 66vw, 100vw" />
+            <Photo priority name={main.name} alt={main.alt} sizes="(min-width: 1366px) 864px, (min-width: 768px) 66vw, 100vw" className={main.focus} />
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-1 lg:gap-6">
             {rest.map((p) => (
@@ -122,7 +122,7 @@ export function RoomPage() {
             {others.map((r) => (
               <li key={r.id} className="group relative flex items-center gap-5 rounded-[28px] bg-snow p-3 pr-6">
                 <span className="relative size-28 shrink-0 overflow-hidden rounded-[20px] sm:size-40">
-                  <Photo name={r.photos[0].name} alt="" sizes="160px" />
+                  <Photo name={r.photos[0].name} alt="" sizes="160px" className={r.photos[0].focus} />
                 </span>
                 <div className="flex flex-col gap-2">
                   <h3 className="t-title">
@@ -137,6 +137,9 @@ export function RoomPage() {
               </li>
             ))}
           </ul>
+          <TextLink to="/rooms" className="self-start">
+            All eight room types
+          </TextLink>
         </div>
       </section>
     </>

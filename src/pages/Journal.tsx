@@ -31,8 +31,8 @@ export function Journal() {
         {rest.map((a, i) => (
           <li key={a.slug} data-reveal className={i % 2 ? "lg:pt-20" : ""}>
             <article className="group relative flex flex-col gap-5">
-              <div data-zoom="1.1" className="relative aspect-[4/3.2] overflow-hidden rounded-[24px]">
-                <Photo name={a.photo} alt={a.alt} sizes="(min-width: 1366px) 648px, (min-width: 640px) 50vw, 100vw" />
+              <div data-zoom="1.1" className={`relative overflow-hidden rounded-[24px] ${a.frame}`}>
+                <Photo name={a.photo} alt={a.alt} sizes="(min-width: 1366px) 648px, (min-width: 640px) 50vw, 100vw" className={a.focus} />
                 <Chip className="absolute top-4 left-4">{a.kicker}</Chip>
               </div>
               <p className="t-small text-stone">

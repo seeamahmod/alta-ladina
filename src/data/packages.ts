@@ -18,6 +18,8 @@ export type Package = {
   alt: string;
   /** Part of the photo to keep in wide crops */
   focus: string;
+  /** Shape of the frame on wide pages. Tall photos need a tall frame, or a head goes missing. */
+  frame: "aspect-[5/4]" | "aspect-[4/5]";
   line: string;
   about: string;
   extras: string[];
@@ -38,6 +40,7 @@ export const packages: Package[] = [
     photo: "sella-towers",
     alt: "Skier carving down a groomed piste below the Sella towers",
     focus: "object-[50%_45%]",
+    frame: "aspect-[5/4]",
     line: "The view, the pass and dinner. You do the rest.",
     about: "For two people who know how to ski and want a week with nothing left to organise. Ski the loop once in each direction and still have days left over.",
     extras: ["First morning on the loop with one of our guides", "Afternoon cake by the stove", "Sauna every day"],
@@ -72,7 +75,8 @@ export const packages: Package[] = [
     guide: "elena-runggaldier",
     photo: "kids-lesson",
     alt: "Small child in an orange jacket and helmet learning to ski next to a teacher",
-    focus: "object-[40%_8%]",
+    focus: "object-top",
+    frame: "aspect-[4/5]",
     line: "The children ski in the morning. So do you.",
     about: "Two adults and up to three children in one suite. Elena takes the children at 09:15, the kids club has them after lunch, and dinner comes early for those who need it.",
     extras: ["Superski pass for both adults", "Half board, early dinner at 18:15", "Kids club every afternoon, ages 4 to 10"],
@@ -106,7 +110,8 @@ export const packages: Package[] = [
     guide: "giulia-senoner",
     photo: "powder",
     alt: "Skier in a pink jacket and white helmet turning in deep snow",
-    focus: "object-[50%_40%]",
+    focus: "object-[50%_30%]",
+    frame: "aspect-[5/4]",
     line: "Giulia, four people at most, and whatever fell overnight.",
     about: "For strong skiers who want to leave the piste with someone who knows it. Giulia picks the terrain each morning after reading the avalanche bulletin.",
     extras: ["Superski pass for both adults", "Half board in a Larch Suite", "Transceiver practice on day one"],

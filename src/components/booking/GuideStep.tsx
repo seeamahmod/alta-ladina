@@ -21,7 +21,8 @@ export function GuideStep({ booking, update }: StepProps) {
               name={g.name}
               text={`${g.offer.title}. ${g.offer.group}`}
               photo={g.photo}
-              price={`${euro(g.offer.price)} a ${g.offer.unit}${g.offer.unit === "morning" ? " and child" : ""}`}
+              focus={g.focus}
+              price={`${euro(g.offer.price)} a ${g.offer.unit}${g.offer.perChild ? " and child" : ""}`}
               problem={included === g.id ? "Already in your package" : guideProblem(g.id, booking)}
               selected={booking.guide === g.id}
               onSelect={() => update({ guide: g.id, guideUnits: booking.guide === g.id ? booking.guideUnits : 1 })}

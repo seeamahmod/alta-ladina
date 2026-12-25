@@ -16,9 +16,9 @@ export const RoomSpecs = ({ room, tone = "sand" }: { room: Room; tone?: "sand" |
 );
 
 export const RoomCard = ({ room }: { room: Room }) => (
-  <article className="group relative flex w-[82vw] max-w-[380px] flex-col gap-5 lg:w-auto lg:max-w-none">
+  <article className="group relative flex w-[82vw] max-w-[380px] flex-col gap-5 lg:w-full lg:max-w-none">
     <div data-zoom className="relative aspect-[424/440] overflow-hidden rounded-[24px]">
-      <Photo name={room.photos[0].name} alt={room.photos[0].alt} sizes="(min-width: 1366px) 424px, (min-width: 1024px) 33vw, 380px" />
+      <Photo name={room.photos[0].name} alt={room.photos[0].alt} sizes="(min-width: 1366px) 424px, (min-width: 1024px) 33vw, 380px" className={room.photos[0].focus} />
       {room.badge && <Chip className="absolute top-4 left-4">{room.badge}</Chip>}
     </div>
     <RoomSpecs room={room} />

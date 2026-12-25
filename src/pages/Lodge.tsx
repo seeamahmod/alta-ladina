@@ -7,7 +7,7 @@ export const Lodge = () => (
   <>
     <section className="pt-18 lg:pt-25">
       <div data-parallax-img="0.9" data-first className="inset-card flex min-h-[600px] items-end px-5 py-8 text-white md:px-8 lg:min-h-[min(740px,calc(100svh-116px))] lg:py-14 desk:px-0">
-        <Photo priority name="village" alt="Snowy timber chalets with lit lanterns in the last sun" sizes="(min-width: 768px) 100vw, 160vw" className="object-[60%_60%]" />
+        <Photo priority name="village" alt="Snowy timber chalets with lit lanterns in the last sun" sizes="(min-width: 768px) 100vw, 160vw" className="object-[60%_40%] lg:object-[60%_10%]" />
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgb(23_21_26/0),rgb(23_21_26/0.1)_40%,rgb(23_21_26/0.75))]" />
         <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-5">
           <Eyebrow>The lodge</Eyebrow>
@@ -97,7 +97,7 @@ export const Lodge = () => (
             ))}
           </ol>
         </div>
-        <div data-parallax-img="0.92" className="relative min-h-[380px] overflow-hidden rounded-[24px] lg:rounded-[32px]">
+        <div data-parallax-img="0.92" className="relative min-h-[380px] md:max-lg:min-h-[640px] overflow-hidden rounded-[24px] lg:rounded-[32px]">
           <Photo name="toys" alt="Wooden toy train on a wooden track in front of a toy village" sizes="(min-width: 1024px) 560px, 100vw" />
         </div>
       </div>

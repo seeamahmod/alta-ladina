@@ -90,6 +90,16 @@
   @media (width >= 1024px) { display: grid; gap: 24px; margin-inline: 0; padding-inline: 0; overflow: visible; }
 }
 
+/* The same cards when there are more than three: they keep swiping on desktop, three in view.
+   The 6px of padding leaves room for focus rings. */
+@utility card-rail-wide {
+  @apply card-rail;
+  @media (width >= 1024px) {
+    display: flex; overflow-x: auto; margin: -6px; padding: 6px; scroll-padding-inline: 6px;
+    & > * { width: calc((100% - 48px) / 3); max-width: none; }
+  }
+}
+
 @utility link-line {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.5s var(--ease-out-soft);

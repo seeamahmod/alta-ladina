@@ -132,8 +132,10 @@ function setupReveals(root: HTMLElement) {
   each(root, "[data-stagger]", (el) => {
     // A sideways rail clips anything pushed below it, so rails slide in from the side.
     const rail = /auto|scroll/.test(getComputedStyle(el).overflowX);
+    // Snapping would follow the shifted cards, so it waits until they have arrived.
+    if (rail) el.style.scrollSnapType = "none";
     gsap.from(Array.from(el.children), {
-      ...(rail ? { x: 56 } : { y: 48 }),
+      ...(rail ? { x: 56, onComplete: () => void (el.style.scrollSnapType = "") } : { y: 48 }),
       opacity: 0,
       stagger: num(el.dataset.stagger, 0.1),
       clearProps: "transform,opacity",
