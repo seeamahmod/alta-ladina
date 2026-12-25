@@ -1,0 +1,137 @@
+@import "lenis/dist/lenis.css";
+@import "tailwindcss";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-snow: #f7f5f2;
+  --color-sand: #ece7e1;
+  --color-ink: #17151a;
+  --color-coal: #2b2830;
+  --color-stone: #6f6a72;
+  --color-clay: #b9735e;
+  /* Clay for small text on light cards, dark enough to read */
+  --color-ember: #9a4c38;
+  --color-moss: #4e8a5c;
+  --color-line: rgb(23 21 26 / 0.12);
+  --color-ice: #b9cbe2;
+  --color-rose: #e58f80;
+
+  /* 1366 = first desktop breakpoint, where the 1320 container sits with 23px margins */
+  --breakpoint-desk: 85.375rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; background: var(--color-snow); }
+  body { overflow-x: clip; background: var(--color-snow); color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; }
+  button { cursor: pointer; }
+  h1, h2 { text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; line-height: 1.12; }
+  :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 3px; }
+  ::selection { background: var(--color-clay); color: #fff; }
+  [id] { scroll-margin-top: 104px; }
+  input:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var(--color-ink); box-shadow: 0 0 0 100px var(--color-snow) inset; }
+}
+
+/* Content container: 1320px from 1366 up, fluid padding below. */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) { padding-inline: 32px; }
+  @media (width >= 1024px) { padding-inline: 40px; }
+  @media (width >= 1366px) { padding-inline: 0; }
+}
+
+/* 120px desktop rhythm, scaled down for tablet and mobile. */
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 768px) { padding-block: 96px; }
+  @media (width >= 1024px) { padding-block: 120px; }
+}
+
+@utility t-hero { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.75rem, 6.45vw, 5.5rem); line-height: 1.12; letter-spacing: -0.04em; }
+@utility t-cta { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.625rem, 5.9vw, 5rem); line-height: 1.12; letter-spacing: -0.04em; }
+@utility t-h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.125rem, 4.1vw, 3.5rem); line-height: 1.12; letter-spacing: -0.04em; }
+@utility t-statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 3.52vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; }
+@utility t-title { font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1.12; letter-spacing: -0.02em; }
+@utility t-card { font-family: var(--font-display); font-weight: 500; font-size: 1.625rem; line-height: 1.12; letter-spacing: -0.02em; }
+@utility t-item { font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; line-height: 1.12; letter-spacing: -0.02em; }
+@utility t-label { font-family: var(--font-sans); font-weight: 500; font-size: 1.125rem; line-height: 1.4; letter-spacing: 0; }
+@utility t-small { font-size: 0.875rem; line-height: 1.4; }
+
+/* Screen reader only */
+@utility unseen { position: absolute; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
+
+/* Inset photo card used by the hero, the closing call and the photo-led pages */
+@utility inset-card { margin-inline: 8px; border-radius: 24px; overflow: hidden; position: relative; @media (width >= 768px) { margin-inline: 16px; border-radius: 32px; } }
+
+@utility rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  & > * { scroll-snap-align: start; flex-shrink: 0; }
+}
+
+/* Cards that swipe sideways on phone and tablet and become a grid on desktop */
+@utility card-rail {
+  @apply rail;
+  gap: 16px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px;
+  @media (width >= 768px) { margin-inline: -32px; padding-inline: 32px; scroll-padding-inline: 32px; }
+  @media (width >= 1024px) { display: grid; gap: 24px; margin-inline: 0; padding-inline: 0; overflow: visible; }
+}
+
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease-out-soft);
+  &:hover, .group:hover &, &[aria-current="page"] { background-size: 100% 1px; }
+}
+
+/* Folding panel: the row opens to its own height */
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.5s var(--ease-out-soft), margin 0.5s var(--ease-out-soft), visibility 0.5s; }
+.fold > * { overflow: hidden; min-height: 0; }
+.fold[data-open="true"] { grid-template-rows: 1fr; visibility: visible; }
+
+/* Hide animated text until it has been split. boot.js adds .fx and removes it again if the app never starts. */
+html.fx [data-split] { visibility: hidden; }
+.split-line-mask { padding-block: 0.14em; margin-block: -0.14em; }
+
+/* Light on the photos. Morning is cold and blue, evening is rose. */
+.light { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.light-cold { background: var(--color-ice); mix-blend-mode: color; }
+.light-rose { background: linear-gradient(180deg, var(--color-rose), transparent 85%); mix-blend-mode: soft-light; }
+.thaw { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(180deg, #8fa9cc, #6f86ab); mix-blend-mode: color; }
+
+/* The line around the day cards sits as far out as the page margin allows */
+.day-loop { --out: 8px; position: absolute; inset: -28px calc(var(--out) * -1) -40px; pointer-events: none; }
+@media (width >= 1366px) { .day-loop { --out: 12px; } }
+@media (width >= 1420px) { .day-loop { --out: 28px; } }
+
+/* Steam from the sauna stove */
+.steam span { position: absolute; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 240 226 / 0.55), transparent); filter: blur(18px); opacity: 0; }
+html.fx .steam span { animation: steam 9s ease-in-out infinite; }
+.steam span:nth-child(1) { left: 8%; }
+.steam span:nth-child(2) { left: 38%; animation-delay: 3s !important; }
+.steam span:nth-child(3) { left: 22%; animation-delay: 6s !important; }
+@keyframes steam {
+  0% { opacity: 0; transform: translate(0, 10%) scale(0.6); }
+  35% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-22%, -190%) scale(1.7); }
+}
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes step-in { from { opacity: 0; transform: translateY(16px); } }
+.step-in { animation: step-in 0.6s var(--ease-out-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
