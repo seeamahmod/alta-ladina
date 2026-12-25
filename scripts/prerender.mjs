@@ -20,7 +20,7 @@ function breadcrumbs(path) {
   parts.forEach((_, i) => {
     const p = "/" + parts.slice(0, i + 1).join("/");
     const meta = pages.find((x) => x.path === p);
-    if (meta) trail.push({ name: meta.title.split(/ [|·] /)[0], path: p });
+    if (meta) trail.push({ name: meta.title.replace(`${site.name} | `, ""), path: p });
   });
   return {
     "@context": "https://schema.org",
@@ -70,7 +70,7 @@ for (const page of pages) {
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, build(page));
 }
-await writeFile(join(dist, "404.html"), build({ path: "/404", title: `Page not found | ${site.name}`, description: "This page does not exist or has moved.", noindex: true }));
+await writeFile(join(dist, "404.html"), build({ path: "/404", title: `${site.name} | Page not found`, description: "This page does not exist or has moved.", noindex: true }));
 
 const listed = pages.filter((p) => !p.noindex);
 await writeFile(

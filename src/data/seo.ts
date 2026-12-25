@@ -48,32 +48,37 @@ const packageText: Record<string, string> = {
 };
 
 /** One entry per real URL, detail pages included. The build pre-renders each one and lists it in the sitemap. */
-export const pages: PageMeta[] = [
-  { path: "/", title: "Ski lodge in Selva di Val Gardena | Alta Ladina", description: "Family ski lodge in Selva di Val Gardena, 180 metres from the gondola. Larch rooms, private guides, sauna and stube, and the Sella Ronda from the door." },
-  { path: "/rooms", title: "Rooms and suites in Selva Gardena | Alta Ladina", description: "Compare Larch Suites, Family Suites with bunk rooms and Stube Doubles with balcony. Filter by number of guests and see sizes, views and nightly prices.", jsonLd: [list("Rooms at Alta Ladina", rooms.map((r) => r.name))] },
-  ...rooms.map((r) => ({ path: `/rooms/${r.id}`, title: `${r.name} in Val Gardena, sleeps ${r.sleeps} | Alta Ladina`, description: roomText[r.id] })),
-  { path: "/sella-ronda", title: "Sella Ronda guide: map, passes, timing | Alta Ladina", description: "Ski the Sella Ronda in either direction: a simple loop map, the four passes with their altitudes, honest timing and a planner for your day from Selva." },
-  { path: "/ski-school", title: "Ski school and guides, Val Gardena | Alta Ladina", description: "Private guides and small ski classes in Selva di Val Gardena. Find a guide for kids, freeride or the Sella Ronda, with prices and how a morning works." },
-  ...guides.map((g) => ({ path: `/ski-school/${g.id}`, title: `${g.name}, ski guide Val Gardena | Alta Ladina`, description: guideText[g.id] })),
-  { path: "/packages", title: "Ski packages with Superski pass | Alta Ladina", description: "Three ski packages in the Dolomites with the Superski pass included: Sella Classic, Family Week and Guided Powder. Compare prices for 7 and 3 nights.", jsonLd: [list("Ski packages at Alta Ladina", packages.map((p) => p.name))] },
-  ...packages.map((p) => ({ path: `/packages/${p.id}`, title: `${p.name}, Dolomites ski package | Alta Ladina`, description: packageText[p.id] })),
-  { path: "/book", title: "Check availability and prices | Alta Ladina", description: "Pick your week, a room or package and a guide, and watch the price update as you go. Winter 2026/27, arrivals on Saturdays and Wednesdays. Demo only." },
-  { path: "/lodge", title: "The lodge: sauna, stube, kids club | Alta Ladina", description: "Four generations of one family below the Sella. The story of the house, the sauna with its big window, the heated ski room and the afternoon kids club." },
-  { path: "/dining", title: "Ladin dinners and breakfast in Selva | Alta Ladina", description: "Five courses with Ladin roots: barley soup, spinach crafuncins and strudel. See a sample menu, meal times and how the kitchen looks after allergies." },
-  { path: "/journal", title: "Journal: skiing and Ladin life | Alta Ladina", description: "Short reads from the lodge: which way round the Sella Ronda, why the rock turns pink, first weeks on skis with children and a few words of Ladin." },
+const topics: PageMeta[] = [
+  { path: "/", title: "Ski lodge in Selva di Val Gardena", description: "Family ski lodge in Selva di Val Gardena, 180 metres from the gondola. Larch rooms, private guides, sauna and stube, and the Sella Ronda from the door." },
+  { path: "/rooms", title: "Rooms and suites in Selva Gardena", description: "Compare Larch Suites, Family Suites with bunk rooms and Stube Doubles with balcony. Filter by number of guests and see sizes, views and nightly prices.", jsonLd: [list("Rooms at Alta Ladina", rooms.map((r) => r.name))] },
+  ...rooms.map((r) => ({ path: `/rooms/${r.id}`, title: `${r.name} in Val Gardena, sleeps ${r.sleeps}`, description: roomText[r.id] })),
+  { path: "/sella-ronda", title: "Sella Ronda guide: map, passes, timing", description: "Ski the Sella Ronda in either direction: a simple loop map, the four passes with their altitudes, honest timing and a planner for your day from Selva." },
+  { path: "/ski-school", title: "Ski school and guides, Val Gardena", description: "Private guides and small ski classes in Selva di Val Gardena. Find a guide for kids, freeride or the Sella Ronda, with prices and how a morning works." },
+  ...guides.map((g) => ({ path: `/ski-school/${g.id}`, title: `${g.name}, ski guide Val Gardena`, description: guideText[g.id] })),
+  { path: "/packages", title: "Ski packages with Superski pass", description: "Three ski packages in the Dolomites with the Superski pass included: Sella Classic, Family Week and Guided Powder. Compare prices for 7 and 3 nights.", jsonLd: [list("Ski packages at Alta Ladina", packages.map((p) => p.name))] },
+  ...packages.map((p) => ({ path: `/packages/${p.id}`, title: `${p.name}, Dolomites ski package`, description: packageText[p.id] })),
+  { path: "/book", title: "Check availability and prices", description: "Pick your week, a room or package and a guide, and watch the price update as you go. Winter 2026/27, arrivals on Saturdays and Wednesdays. Demo only." },
+  { path: "/lodge", title: "The lodge: sauna, stube, kids club", description: "Four generations of one family below the Sella. The story of the house, the sauna with its big window, the heated ski room and the afternoon kids club." },
+  { path: "/dining", title: "Ladin dinners and breakfast in Selva", description: "Five courses with Ladin roots: barley soup, spinach crafuncins and strudel. See a sample menu, meal times and how the kitchen looks after allergies." },
+  { path: "/journal", title: "Journal: skiing and Ladin life", description: "Short reads from the lodge: which way round the Sella Ronda, why the rock turns pink, first weeks on skis with children and a few words of Ladin." },
   ...articles.map((a) => ({
     path: `/journal/${a.slug}`,
-    title: `${a.title}${a.title.length < 42 ? " | Alta Ladina" : ""}`,
+    title: a.title,
     description: articleText(a.slug),
     jsonLd: [{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.intro, datePublished: a.iso, articleSection: a.kicker, author: { "@type": "Organization", name: "Alta Ladina" } }],
   })),
-  { path: "/getting-here", title: "Getting to Selva di Val Gardena | Alta Ladina", description: "How to reach Selva di Val Gardena by train, plane or car: nearest stations and airports with distances, bus 350, winter tyre rules and Saturday traffic." },
-  { path: "/reviews", title: "Guest stories from the lodge | Alta Ladina", description: "Guests on powder days, first lifts and dumplings. Read stories from families, couples and freeriders, sorted by the package they stayed with." },
-  { path: "/faq", title: "Ski holiday questions answered | Alta Ladina", description: "Helmet and insurance rules in Italy, the best weeks to ski Val Gardena, local tax, passes, kids club ages, allergies and dogs. Short, clear answers.", jsonLd: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap((g) => g.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] },
-  { path: "/contact", title: "Contact the lodge and newsletter | Alta Ladina", description: "Ask the family about rooms, guides or getting here, and find the newsletter. The form shows how it would work, but this concept site sends nothing." },
-  { path: "/privacy", title: "Privacy: nothing is collected | Alta Ladina", description: "This website has no cookies, no tracking and no server behind its forms. Read in two minutes what happens to what you type, and what does not." },
-  { path: "/imprint", title: "Imprint and concept notice | Alta Ladina", description: "Alta Ladina is a concept website designed and developed by ZynexLab. Read what is invented, what is real and where the travel facts were checked." },
+  { path: "/getting-here", title: "Getting to Selva di Val Gardena", description: "How to reach Selva di Val Gardena by train, plane or car: nearest stations and airports with distances, bus 350, winter tyre rules and Saturday traffic." },
+  { path: "/reviews", title: "Guest stories from the lodge", description: "Guests on powder days, first lifts and dumplings. Read stories from families, couples and freeriders, sorted by the package they stayed with." },
+  { path: "/faq", title: "Ski holiday questions answered", description: "Helmet and insurance rules in Italy, the best weeks to ski Val Gardena, local tax, passes, kids club ages, allergies and dogs. Short, clear answers.", jsonLd: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap((g) => g.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] },
+  { path: "/contact", title: "Contact the lodge and newsletter", description: "Ask the family about rooms, guides or getting here, and find the newsletter. The form shows how it would work, but this concept site sends nothing." },
+  { path: "/privacy", title: "Privacy: nothing is collected", description: "This website has no cookies, no tracking and no server behind its forms. Read in two minutes what happens to what you type, and what does not." },
+  { path: "/imprint", title: "Imprint and concept notice", description: "Alta Ladina is a concept website designed and developed by ZynexLab. Read what is invented, what is real and where the travel facts were checked." },
 ];
+
+/** The browser tab always starts with the site name. */
+const named = (page: PageMeta): PageMeta => ({ ...page, title: `${site.name} | ${page.title}` });
+
+export const pages = topics.map(named);
 
 function articleText(slug: string) {
   return {
@@ -85,11 +90,11 @@ function articleText(slug: string) {
   }[slug]!;
 }
 
-export const notFound: PageMeta = {
+export const notFound = named({
   path: "/404",
-  title: "Page not found | Alta Ladina",
+  title: "Page not found",
   description: "This page does not exist or has moved.",
   noindex: true,
-};
+});
 
 export const metaFor = (pathname: string) => pages.find((p) => p.path === (pathname.replace(/\/+$/, "") || "/")) ?? notFound;
