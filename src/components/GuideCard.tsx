@@ -1,18 +1,15 @@
 import { Link } from "react-router-dom";
-import type { Guide, GuideId } from "../data/guides";
+import type { Guide } from "../data/guides";
 import { ArrowRightIcon } from "./icons";
 import { Photo } from "./Photo";
 import { Chip } from "./ui";
 
-/** The design centres these three portraits on the home page. */
-const designed = new Set<GuideId>(["matthias-demetz", "giulia-senoner", "elena-runggaldier"]);
-
 /** The photo and name open the profile, the link at the bottom goes straight to booking. */
-export const GuideCard = ({ guide, wholeHead = false }: { guide: Guide; wholeHead?: boolean }) => (
+export const GuideCard = ({ guide }: { guide: Guide }) => (
   <article className="flex w-[84vw] max-w-[380px] flex-col gap-5 rounded-[28px] bg-white p-3 pb-6 lg:w-full lg:max-w-none">
     <div className="group relative flex flex-col gap-5">
       <div data-zoom="1.08" className="relative aspect-[400/380] overflow-hidden rounded-[20px]">
-        <Photo name={guide.photo} alt={guide.alt} sizes="(min-width: 1366px) 400px, (min-width: 1024px) 33vw, 380px" className={wholeHead || !designed.has(guide.id) ? guide.focus : ""} />
+        <Photo name={guide.photo} alt={guide.alt} sizes="(min-width: 1366px) 400px, (min-width: 1024px) 33vw, 380px" className={guide.focus} />
         <Chip className="absolute top-3 left-3">{guide.badge}</Chip>
       </div>
       <div className="flex flex-col gap-1.5 px-3">

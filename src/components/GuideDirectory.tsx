@@ -23,7 +23,7 @@ export function GuideDirectory({ grid = false }: { grid?: boolean }) {
       <ul key={filter} ref={rail.ref} onScroll={rail.onScroll} data-stagger className={`${grid ? "card-rail lg:grid-cols-3" : "card-rail-wide"} ${filter === "all" ? "" : "step-in"}`}>
         {shown.map((g) => (
           <li key={g.id} className="flex">
-            <GuideCard guide={g} wholeHead={grid} />
+            <GuideCard guide={g} />
           </li>
         ))}
       </ul>
